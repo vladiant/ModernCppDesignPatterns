@@ -53,7 +53,7 @@ jobs:
         build_type: [Debug, Release]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install GCC 14
         run: |
@@ -63,7 +63,7 @@ jobs:
       # Catch2 v3.7.1 is pulled once via FetchContent. Pin its download location
       # and cache it so only the first run hits the network (SRS build note).
       - name: Cache Catch2 (FetchContent)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.deps
           key: catch2-${{ runner.os }}-${{ hashFiles('**/CMakeLists.txt') }}
@@ -94,7 +94,7 @@ jobs:
         build_type: [Debug, Release]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install clang-18
         run: |
@@ -102,7 +102,7 @@ jobs:
           sudo apt-get install -y clang-18
 
       - name: Cache Catch2 (FetchContent)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.deps
           key: catch2-clang-${{ runner.os }}-${{ hashFiles('**/CMakeLists.txt') }}
@@ -144,7 +144,7 @@ jobs:
       CMAKE_VERSION: 3.30.5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install GCC 14
         run: |
@@ -169,7 +169,7 @@ jobs:
           cmake --version
 
       - name: Cache Catch2 (FetchContent)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/.deps
           key: catch2-cpp26-${{ runner.os }}-${{ hashFiles('**/CMakeLists.txt') }}
